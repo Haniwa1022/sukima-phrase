@@ -1,0 +1,1660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スキマフレーズ帳</title>
+<meta name="claude:search" content="A phone-sized trainer for everyday English phrases, taught in English only. Each phrase comes with a photo of the moment you use it, an English scene, a simple English meaning, a short dialogue and read-aloud. You look, listen and say it, then recall it from the picture under a red study sheet, with spaced reviews. Looks like a ring-bound flashcard on a desk; also an English phrasebook or flashcard app.">
+<meta name="description" content="Everyday English phrases with photos, all in English. Look, listen, say it, then recall it from the picture.">
+<meta name="theme-color" content="#E6EAF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Crect x=%225%22 y=%229%22 width=%2254%22 height=%2246%22 rx=%227%22 fill=%22%23FFFFFF%22 stroke=%22%2317202C%22 stroke-width=%223%22/%3E %3Ccircle cx=%2215.5%22 cy=%2219.5%22 r=%223.5%22 fill=%22%2317202C%22/%3E %3Crect x=%2211%22 y=%2231%22 width=%2242%22 height=%2215%22 rx=%222.5%22 fill=%22%23E60000%22/%3E %3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E3%82%B9%E3%82%AD%E3%83%9E%E3%83%95%E3%83%AC%E3%83%BC%E3%82%BA%E5%B8%B3">
+<style>
+/* スキマフレーズ帳
+ * Layout: one phone-width column. Today's ring-bound photo card sits at the top, the phrase under a red
+ * study sheet; the situation decks (with cover photos) follow below.
+ */
+:root{
+  --desk:#E6EAF0;
+  --surface:#FFFFFF;
+  --surface-2:#F1F4F8;
+  --ink:#17202C;
+  --ink-2:#4C5666;
+  --ink-3:#7A8393;
+  --rule:#D3DAE3;
+  --hl:#FFD3C3;
+  /* the flashcard is a paper object and stays light in both themes */
+  --card:#FFFFFF;
+  --card-ink:#17202C;
+  --card-ink-2:#566072;
+  --card-line:#D3E0F1;
+  --card-edge:#D3DAE3;
+  --card-tint:#F1F4F8;
+  --card-pen:#C23A0B;
+  /* check-pen orange: its red channel equals the card paper's, and the sheet has no green or blue,
+     so under the multiplied sheet the answer and the paper become the same red */
+  --pen:#FF4914;
+  --pen-ui:#C23A0B;
+  --mark:#FFE27A;
+  --sheet:#E60000;
+  --on-sheet:#FFFFFF;
+  --scrim:rgba(12,16,22,.58);
+  --on-scrim:#FFFFFF;
+  --again-mark:#C47A14;
+  --ok:#1D7A52; --ok-ink:#FFFFFF; --ok-soft:#E1F2E9;
+  --again:#995A0E; --again-soft:#FAEEDB;
+  --btn:#17202C; --btn-ink:#FFFFFF;
+  --focus:#2F6BD8;
+  --shadow:0 1px 0 rgba(23,32,44,.05), 0 10px 26px -14px rgba(23,32,44,.35);
+  --hole:inset 0 1px 2px rgba(0,0,0,.3);
+  --f-ui:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-pen:"Shantell Sans","Comic Neue",ui-rounded,"Segoe Print",sans-serif;
+  --f-title:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  --f-ja:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif;
+  --r-card:10px;
+  --r-sm:8px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --desk:#10141B; --surface:#19202A; --surface-2:#222A35;
+    --ink:#E6E9EF; --ink-2:#A8B0BE; --ink-3:#7E8797; --rule:#2C3542; --hl:#5C2A18;
+    /* card paper's red channel (E2) matches --pen's */
+    --card:#E2DED5; --card-ink:#1B2230; --card-ink-2:#535B69; --card-line:#C6CFDB; --card-edge:#A8A397; --card-tint:#D6D1C6; --card-pen:#AE300A;
+    --pen:#E2400F; --pen-ui:#FF8A5B; --mark:#F0CF55; --again-mark:#B56E0E;
+    --ok:#4FC48D; --ok-ink:#0D1A13; --ok-soft:#173829;
+    --again:#E9A64C; --again-soft:#3A2B16;
+    --btn:#E6E9EF; --btn-ink:#10141B; --focus:#86AEF7;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.75);
+    --hole:inset 0 1px 2px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --desk:#10141B; --surface:#19202A; --surface-2:#222A35;
+  --ink:#E6E9EF; --ink-2:#A8B0BE; --ink-3:#7E8797; --rule:#2C3542; --hl:#5C2A18;
+  --card:#E2DED5; --card-ink:#1B2230; --card-ink-2:#535B69; --card-line:#C6CFDB; --card-edge:#A8A397; --card-tint:#D6D1C6; --card-pen:#AE300A;
+  --pen:#E2400F; --pen-ui:#FF8A5B; --mark:#F0CF55; --again-mark:#B56E0E;
+  --ok:#4FC48D; --ok-ink:#0D1A13; --ok-soft:#173829;
+  --again:#E9A64C; --again-soft:#3A2B16;
+  --btn:#E6E9EF; --btn-ink:#10141B; --focus:#86AEF7;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.75);
+  --hole:inset 0 1px 2px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+/* base */
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{ margin:0; background:var(--desk); color:var(--ink); font-family:var(--f-ui); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+img{ max-width:100%; }
+button{ font:inherit; color:inherit; }
+p{ margin:0; }
+h1,h2,h3{ margin:0; text-wrap:balance; }
+a{ color:inherit; }
+:focus-visible{ outline:2px solid var(--focus); outline-offset:2px; }
+
+.app{
+  max-width:34rem;
+  margin-inline:auto;
+  padding-inline:16px;
+  padding-block:calc(22px + env(safe-area-inset-top, 0px)) calc(56px + env(safe-area-inset-bottom, 0px));
+}
+#home{ display:flex; flex-direction:column; gap:34px; }
+#sitView{ display:flex; flex-direction:column; gap:22px; }
+
+/* masthead */
+.mast{ display:flex; flex-direction:column; gap:4px; }
+.eyebrow{ font-size:13px; font-weight:500; color:var(--ink-2); }
+.mast h1{ font-family:var(--f-title); font-size:30px; line-height:1.2; font-weight:900; letter-spacing:.02em; }
+.mast h1 .hl{ background:linear-gradient(transparent 60%, var(--hl) 60%, var(--hl) 92%, transparent 92%); padding-inline:1px; }
+.stats{ display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:6px; font-size:13px; color:var(--ink-2); }
+.stats b{ font-size:16px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; margin-inline:3px 1px; }
+
+/* deck */
+.deck-wrap{ display:flex; flex-direction:column; gap:12px; }
+.deck-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
+.scope{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; font-size:13px; color:var(--ink-2); min-width:0; }
+.scope strong{ font-size:15px; font-weight:600; color:var(--ink); }
+.link{ border:0; background:none; padding:2px 0; color:var(--ink-2); font-size:13px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.sizes{ display:flex; align-items:center; gap:8px; }
+.sizes-l{ font-size:13px; color:var(--ink-2); }
+.chipset{ display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface); border:1px solid var(--rule); }
+.chipset button{ border:0; background:transparent; color:var(--ink-2); font-size:13.5px; font-weight:500; min-width:40px; min-height:34px; padding:6px 12px; border-radius:999px; cursor:pointer; font-variant-numeric:tabular-nums; }
+.chipset button[aria-pressed="true"]{ background:var(--btn); color:var(--btn-ink); }
+
+.deck{ position:relative; padding-bottom:12px; }
+.edge{ position:absolute; z-index:0; height:30px; background:var(--card); border:1px solid var(--card-edge); border-top:0; border-radius:0 0 var(--r-card) var(--r-card); }
+.edge.e1{ left:8px; right:8px; bottom:6px; }
+.edge.e2{ left:16px; right:16px; bottom:0; }
+.card{ position:relative; z-index:1; isolation:isolate; display:flex; flex-direction:column; gap:12px; padding:14px 16px 18px; background:var(--card); color:var(--card-ink); border:1px solid var(--card-edge); border-radius:var(--r-card); box-shadow:var(--shadow); }
+.card.enter{ animation:cardIn .26s cubic-bezier(.2,.8,.2,1); }
+.card.leaving{ transform:translateX(-18px) rotate(-1.2deg); opacity:0; transition:transform .17s ease-in, opacity .17s ease-in; }
+@keyframes cardIn{ from{ transform:translateY(10px) rotate(.8deg); opacity:.4; } to{ transform:none; opacity:1; } }
+
+.hole{ position:absolute; top:15px; left:14px; width:13px; height:13px; border-radius:50%; background:var(--desk); box-shadow:var(--hole); }
+.card-top{ display:flex; align-items:center; gap:8px; padding-left:24px; min-height:18px; font-size:12.5px; color:var(--card-ink-2); }
+.card-top .sit{ font-weight:600; color:var(--card-ink); }
+.card-top .count{ margin-left:auto; font-variant-numeric:tabular-nums; }
+.kind{ font-size:11px; font-weight:600; line-height:1; padding:4px 8px; border-radius:999px; border:1px solid var(--card-edge); color:var(--card-ink-2); white-space:nowrap; }
+.kind.k-new{ background:var(--card-ink); color:var(--card); border-color:transparent; }
+.kind.k-due, .kind.k-again, .kind.k-extra, .kind.k-check{ background:var(--card-tint); border-color:transparent; }
+
+/* photos */
+.ph, .cover, .thumb, .r-thumb{ position:relative; display:block; overflow:hidden; background:var(--card-tint); }
+.ph img, .cover img, .thumb img, .r-thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
+.ph{ aspect-ratio:3/2; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+.noimg{ background:repeating-linear-gradient(135deg, var(--card-tint) 0 9px, transparent 9px 18px), var(--surface-2); }
+.credit{ position:absolute; right:6px; bottom:6px; max-width:calc(100% - 12px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; line-height:1; padding:5px 8px; border-radius:999px; background:var(--scrim); color:var(--on-scrim); text-decoration:none; }
+
+.cue{ display:flex; align-items:baseline; gap:8px; font-size:15px; line-height:1.5; color:var(--card-ink); }
+.tag{ flex:none; font-size:10.5px; font-weight:600; line-height:1; padding:4px 6px; border-radius:4px; border:1px solid var(--card-edge); color:var(--card-ink-2); position:relative; top:-1px; }
+.line{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; align-items:baseline; }
+.who{ font-size:11.5px; font-weight:600; line-height:1; padding:4px 7px; border-radius:4px; background:var(--card-tint); color:var(--card-ink-2); white-space:nowrap; }
+.who.me{ background:var(--card-ink); color:var(--card); }
+.l-en{ font-size:15px; line-height:1.45; color:var(--card-ink); }
+.line.you{ align-items:start; }
+.line.you .who{ margin-top:12px; }
+.hint{ font-family:var(--f-pen); font-size:15px; letter-spacing:.03em; color:var(--card-ink-2); padding-left:2px; }
+
+/* answer area under the red sheet */
+.zone{ position:relative; overflow:hidden; min-height:76px; padding:5px 50px 9px 6px; border-radius:6px; background-image:repeating-linear-gradient(to bottom, transparent 0 33px, var(--card-line) 33px 34px); background-position:0 3px; }
+.zone.learn{ min-height:0; }
+.answer{ font-family:var(--f-pen); font-weight:600; font-size:24px; line-height:34px; color:var(--pen); overflow-wrap:anywhere; }
+mark.key{ color:inherit; background:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 90%, transparent 90%); border-radius:2px; }
+.zone:not(.open) mark.key{ background:none; }
+.zone:not(.open) .speak{ visibility:hidden; }
+.sheet{ position:absolute; inset:0; width:100%; margin:0; padding:0; border:0; background:none; border-radius:6px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sheet .film, .sheet .gloss, .sheet .label{ position:absolute; inset:0; border-radius:6px; transition:transform .34s cubic-bezier(.3,.8,.2,1); }
+.sheet .film{ background:var(--sheet); mix-blend-mode:multiply; }
+.sheet .gloss{ background:linear-gradient(112deg, transparent 0 20%, rgba(255,255,255,.17) 20% 29%, transparent 29% 100%); }
+.sheet .label{ display:flex; align-items:center; justify-content:center; gap:6px; color:var(--on-sheet); font-size:13px; font-weight:600; letter-spacing:.04em; }
+.sheet .label svg{ width:14px; height:14px; }
+.zone.open .sheet{ pointer-events:none; }
+.zone.open .sheet .film, .zone.open .sheet .gloss, .zone.open .sheet .label{ transform:translateY(103%); }
+
+.after{ display:flex; flex-direction:column; gap:10px; }
+.means{ display:flex; align-items:baseline; gap:8px; font-size:15px; line-height:1.5; color:var(--card-ink); }
+.eq{ flex:none; font-family:var(--f-pen); font-weight:700; font-size:20px; line-height:1; color:var(--card-pen); width:18px; text-align:center; }
+.tip{ font-size:13.5px; line-height:1.65; color:var(--card-ink); background:var(--card-tint); border-radius:6px; padding:10px 12px; }
+.tip b{ display:block; font-size:11.5px; font-weight:600; color:var(--card-ink-2); margin-bottom:2px; }
+
+/* Japanese check: folded by default */
+.jp{ font-family:var(--f-ja); }
+.jp summary{ list-style:none; display:inline-flex; align-items:center; gap:7px; min-height:34px; padding:6px 12px; border:1px dashed var(--card-edge); border-radius:999px; font-size:13px; font-weight:500; color:var(--card-ink-2); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.jp summary::-webkit-details-marker{ display:none; }
+.jp summary::after{ content:""; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .15s; }
+.jp[open] summary{ border-style:solid; }
+.jp[open] summary::after{ transform:translateY(1px) rotate(225deg); }
+.jp-body{ display:flex; flex-direction:column; gap:4px; margin-top:8px; padding:10px 12px; border-radius:6px; background:var(--card-tint); }
+.jp-mean{ font-size:16px; font-weight:700; line-height:1.5; color:var(--card-ink); }
+.jp-note{ font-size:13px; line-height:1.75; color:var(--card-ink-2); }
+.item .jp summary{ border-color:var(--rule); color:var(--ink-2); }
+.item .jp-body{ background:var(--surface-2); }
+.item .jp-mean{ color:var(--ink); }
+.item .jp-note{ color:var(--ink-2); }
+
+/* ◯ / △ marks drawn after grading */
+.stamp{ position:absolute; z-index:4; right:18px; top:44%; width:132px; height:132px; transform:translateY(-50%) rotate(-8deg); pointer-events:none; }
+.stamp svg{ width:100%; height:100%; overflow:visible; }
+.stamp path{ fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:400; stroke-dashoffset:400; animation:draw .36s cubic-bezier(.4,.1,.3,1) forwards; }
+.s-ok path{ stroke:var(--pen); }
+.s-again path{ stroke:var(--again-mark); }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+
+/* buttons */
+.actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:12px; border:1px solid transparent; font-size:15px; font-weight:600; line-height:1.3; cursor:pointer; text-align:center; }
+.actions .btn{ min-height:52px; font-size:16px; }
+.btn svg{ width:18px; height:18px; }
+.btn:active{ transform:translateY(1px); }
+.btn:disabled{ opacity:.5; cursor:default; transform:none; }
+.btn-primary{ background:var(--btn); color:var(--btn-ink); }
+.btn-ok{ background:var(--ok); color:var(--ok-ink); }
+.btn-again{ background:var(--again-soft); color:var(--again); }
+.btn-ghost{ background:var(--surface); color:var(--ink); border-color:var(--rule); }
+.btn-danger{ background:var(--sheet); color:var(--on-sheet); }
+.btn-sm{ min-height:36px; padding:6px 14px; font-size:13.5px; border-radius:10px; }
+.card .btn-primary{ background:var(--card-ink); color:var(--card); }
+.card .btn-ghost{ background:var(--card); color:var(--card-ink); border-color:var(--card-edge); }
+.coach{ font-size:12.5px; color:var(--ink-2); text-align:center; }
+
+/* finished round */
+.done-h{ font-size:22px; font-weight:700; line-height:1.3; color:var(--card-ink); }
+.done-sub{ font-size:14px; color:var(--card-ink-2); margin-top:-6px; }
+.done-sub b{ font-size:16px; color:var(--card-ink); font-variant-numeric:tabular-nums; }
+.results{ list-style:none; margin:0; padding:0; border-top:1px solid var(--card-line); }
+.results li{ display:flex; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--card-line); }
+.r-thumb{ flex:none; width:60px; aspect-ratio:3/2; border-radius:4px; }
+.r-txt{ flex:1; min-width:0; }
+.mk{ flex:none; width:22px; font-size:18px; font-weight:700; line-height:1; text-align:center; }
+.r-ok .mk{ color:var(--pen); }
+.r-again .mk{ color:var(--again-mark); }
+.r-en{ display:block; font-family:var(--f-pen); font-weight:600; font-size:15.5px; line-height:1.35; color:var(--card-pen); }
+.r-means{ display:block; font-size:12.5px; line-height:1.45; color:var(--card-ink-2); }
+.streak-note{ font-size:13px; line-height:1.6; color:var(--card-ink-2); }
+.done-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+.done-actions .btn{ flex:1 1 140px; }
+
+/* browse */
+.browse{ display:flex; flex-direction:column; gap:12px; }
+.section-h{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.section-h h2{ font-size:18px; font-weight:600; }
+.section-h small{ font-size:12.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.search{ position:relative; display:block; }
+.search svg{ position:absolute; left:13px; top:50%; width:18px; height:18px; transform:translateY(-50%); color:var(--ink-3); pointer-events:none; }
+.search input{ width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:11px 12px 11px 40px; -webkit-appearance:none; appearance:none; }
+.search input::placeholder{ color:var(--ink-3); }
+.sits{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.tile{ display:flex; flex-direction:column; min-width:0; padding:0; overflow:hidden; text-align:left; color:var(--ink); background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-sm); cursor:pointer; }
+.tile:hover{ border-color:var(--ink-3); }
+.cover{ aspect-ratio:16/9; background:var(--surface-2); }
+.t-body{ display:flex; flex-direction:column; gap:1px; flex:1; padding:9px 11px 10px; }
+.t-name{ font-size:14.5px; font-weight:600; line-height:1.35; }
+.t-hint{ font-size:12px; line-height:1.4; color:var(--ink-2); }
+.dots{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:auto; padding-top:8px; }
+.dot{ flex:none; display:inline-block; width:9px; height:9px; border-radius:50%; border:1.5px solid var(--ink-3); }
+.dot.learn{ border-color:var(--again); background:linear-gradient(90deg, var(--again) 50%, transparent 50%); }
+.dot.done{ border-color:var(--ok); background:var(--ok); }
+.t-count{ margin-left:auto; font-size:11.5px; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.legend{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; font-size:12px; color:var(--ink-2); }
+.legend span{ display:inline-flex; align-items:center; gap:6px; }
+
+/* phrase lists */
+.list{ display:flex; flex-direction:column; gap:10px; }
+.item{ display:flex; flex-direction:column; gap:4px; padding:10px 12px 6px; background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-sm); }
+.row1{ display:flex; align-items:flex-start; gap:11px; }
+.thumb{ flex:none; width:88px; aspect-ratio:3/2; border-radius:6px; background:var(--surface-2); }
+.txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.i-sit{ font-size:11.5px; font-weight:600; color:var(--ink-2); }
+.i-en{ font-family:var(--f-pen); font-weight:600; font-size:17.5px; line-height:1.35; color:var(--pen-ui); overflow-wrap:anywhere; }
+.i-means{ font-size:13.5px; line-height:1.45; color:var(--ink-2); }
+.side{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.status{ font-size:11px; font-weight:600; line-height:1; padding:5px 8px; border-radius:999px; white-space:nowrap; }
+.status.new{ color:var(--ink-2); box-shadow:inset 0 0 0 1px var(--rule); }
+.status.learn{ color:var(--again); background:var(--again-soft); }
+.status.done{ color:var(--ok); background:var(--ok-soft); }
+.speak{ flex:none; width:40px; height:40px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--rule); background:var(--surface); color:var(--ink); cursor:pointer; }
+.speak svg{ width:18px; height:18px; }
+.speak.is-speaking{ background:var(--btn); color:var(--btn-ink); border-color:transparent; }
+.card .speak{ position:absolute; right:4px; top:4px; background:var(--card); border-color:var(--card-edge); color:var(--card-ink); }
+.card .speak.is-speaking{ background:var(--card-ink); color:var(--card); }
+.no-tts .speak, .no-tts [data-act="listen"]{ display:none !important; }
+.more summary{ list-style:none; display:inline-flex; align-items:center; gap:8px; padding:6px 0; font-size:13px; color:var(--ink-2); cursor:pointer; }
+.more summary::-webkit-details-marker{ display:none; }
+.more summary::before{ content:""; width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .15s; }
+.more[open] summary::before{ transform:rotate(45deg); }
+.more .body{ display:flex; flex-direction:column; gap:10px; padding:4px 0 8px; }
+.i-cue{ display:flex; align-items:baseline; gap:8px; font-size:14px; line-height:1.5; }
+.i-cue .tag{ border-color:var(--rule); color:var(--ink-2); }
+.dlg{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 10px; align-items:baseline; font-size:14px; }
+.d-who{ font-size:11px; font-weight:600; line-height:1; padding:4px 7px; border-radius:4px; background:var(--surface-2); color:var(--ink-2); white-space:nowrap; }
+.d-who.me{ background:var(--ink); color:var(--surface); }
+.d-en{ line-height:1.5; }
+.d-en.me{ font-family:var(--f-pen); font-weight:600; color:var(--pen-ui); }
+.i-tip{ font-size:13.5px; line-height:1.65; background:var(--surface-2); border-radius:6px; padding:10px 12px; }
+.i-tip b{ display:block; font-size:11.5px; font-weight:600; color:var(--ink-2); }
+.more-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px; }
+.mark{ display:inline-flex; align-items:center; gap:8px; padding:4px 0; font-size:13.5px; cursor:pointer; }
+.mark input{ width:18px; height:18px; margin:0; accent-color:var(--ok); }
+.i-credit{ font-size:12px; color:var(--ink-2); text-underline-offset:2px; }
+.list.hide .strip{ color:transparent; background:var(--sheet); border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; cursor:pointer; -webkit-user-select:none; user-select:none; }
+.list.hide .peek .strip{ color:inherit; background:none; }
+.empty{ font-size:14px; line-height:1.7; color:var(--ink-2); padding:8px 2px; }
+
+/* situation page */
+.back{ align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:8px 2px; border:0; background:none; color:var(--ink-2); font-size:14px; cursor:pointer; }
+.sit-top{ display:flex; flex-direction:column; gap:14px; }
+.sit-head{ display:flex; flex-direction:column; gap:2px; }
+.sit-head h2{ font-size:28px; font-weight:700; line-height:1.2; }
+.sit-hint{ font-size:15px; color:var(--ink-2); }
+.sit-meta{ font-size:13px; color:var(--ink-2); margin-top:4px; font-variant-numeric:tabular-nums; }
+.sit-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
+.hide-toggle{ display:inline-flex; align-items:center; gap:8px; font-size:14px; cursor:pointer; }
+.hide-toggle input{ width:20px; height:20px; margin:0; accent-color:var(--sheet); }
+
+/* settings */
+.settings-wrap{ display:flex; flex-direction:column; gap:10px; }
+.small-h{ font-size:15px; font-weight:600; }
+.settings{ background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-sm); }
+.set-row{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; padding:12px 14px; font-size:14px; }
+.set-row + .set-row{ border-top:1px solid var(--rule); }
+.set-row label{ cursor:pointer; }
+.sync{ font-size:13px; color:var(--ink-2); text-align:right; }
+.switch{ width:20px; height:20px; margin:0; accent-color:var(--btn); }
+.confirm{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:13.5px; }
+.fine{ font-size:12px; line-height:1.6; color:var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+  .stamp path{ stroke-dashoffset:0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main id="home">
+    <header class="mast">
+      <p class="eyebrow">Everyday English in pictures</p>
+      <h1 lang="ja">スキマ<span class="hl">フレーズ</span>帳</h1>
+      <p class="stats">
+        <span>Learned <b id="stM">0</b>/<span id="stTotal">80</span></span>
+        <span>Streak <b id="stS">0</b> <span id="stSu">days</span></span>
+        <span>Today <b id="stT">0</b> <span id="stTu">cards</span></span>
+      </p>
+    </header>
+
+    <section class="deck-wrap" aria-label="Practice">
+      <div class="deck-bar">
+        <p class="scope" id="scope"></p>
+        <div class="sizes">
+          <span class="sizes-l" id="sizesL">Cards</span>
+          <div class="chipset" role="group" aria-labelledby="sizesL" id="sizes">
+            <button type="button" data-size="3">3</button>
+            <button type="button" data-size="5">5</button>
+            <button type="button" data-size="10">10</button>
+          </div>
+        </div>
+      </div>
+      <div class="deck">
+        <span class="edge e2" id="e2" aria-hidden="true"></span>
+        <span class="edge e1" id="e1" aria-hidden="true"></span>
+        <article class="card" id="card"></article>
+      </div>
+      <div class="actions" id="actions"></div>
+      <p class="coach" id="coach"></p>
+    </section>
+
+    <section class="browse" id="browse" aria-labelledby="browseH">
+      <div class="section-h"><h2 id="browseH">Situations</h2><small id="browseCount"></small></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search (try: order, seat, sorry)" autocomplete="off" aria-label="Search phrases">
+      </label>
+      <div class="sits" id="sits"></div>
+      <p class="legend" id="legend"><span><i class="dot done"></i>Learned</span><span><i class="dot learn"></i>Learning</span><span><i class="dot"></i>New</span></p>
+      <div class="list" id="results" hidden></div>
+    </section>
+
+    <section class="settings-wrap" aria-labelledby="setH">
+      <h2 class="small-h" id="setH">Settings</h2>
+      <div class="settings">
+        <div class="set-row" id="rowRate">
+          <span>Voice speed</span>
+          <div class="chipset" role="group" aria-label="Voice speed" id="rates">
+            <button type="button" data-rate="1">Normal</button>
+            <button type="button" data-rate="0.75">Slow</button>
+          </div>
+        </div>
+        <div class="set-row" id="rowAuto">
+          <label for="auto">Play the phrase when I check</label>
+          <input type="checkbox" id="auto" class="switch">
+        </div>
+        <div class="set-row">
+          <span>Progress</span>
+          <span class="sync">Saved in this browser</span>
+        </div>
+        <div class="set-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="reset">Reset progress</button>
+          <span class="confirm" id="confirm" hidden>Delete all progress?
+            <button type="button" class="btn btn-danger btn-sm" id="resetYes">Delete</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetNo">Cancel</button>
+          </span>
+        </div>
+      </div>
+      <p class="fine" id="ttsNote" hidden>This browser can't read phrases aloud.</p>
+      <p class="fine">No sound? Check your volume and silent mode.<span id="photoNote"> Photos are from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>; each card names its photographer.</span></p>
+    </section>
+  </main>
+
+  <main id="sitView" hidden>
+    <div class="sit-top">
+      <button class="back" id="back" type="button">← All situations</button>
+      <header class="sit-head">
+        <h2 id="sitTitle"></h2>
+        <p class="sit-hint" id="sitHint"></p>
+        <p class="sit-meta" id="sitMeta"></p>
+      </header>
+      <div class="sit-actions">
+        <button class="btn btn-primary" id="sitGo" type="button">Practice this situation</button>
+        <label class="hide-toggle"><input type="checkbox" id="hideEn"> Hide phrases (red sheet)</label>
+      </div>
+    </div>
+    <div class="list" id="sitList"></div>
+  </main>
+</div>
+
+<script>
+/* ===== フレーズのデータ（フレーズの追加・編集はここ） ===== */
+/*
+ * スキマフレーズ帳 — 場面とフレーズのデータ（英語が中心。日本語は確認用の ja / jaNote だけ）
+ *
+ * 各フレーズの項目:
+ *   id    固定のID。記録と写真のファイル名（img/<id>.jpg）に使います。変えないでください
+ *   en    覚える英語
+ *   key   写真と一緒に焼き付けたい部分（en の一部をそのまま書く）
+ *   cue   場面の説明。練習ではこれと写真を見て英語を言います
+ *   means やさしい英語での言い換え
+ *   note  使い方のポイント（任意）
+ *   pre   あなたの前の相手のひと言 ["相手", "English"]（任意）
+ *   post  あなたのあとの相手の返事 ["相手", "English"]（任意）
+ *   ja     日本語の意味（確認用。ふだんは隠れていて「日本語で確認」をタップしたときだけ表示）
+ *   jaNote 日本語でのポイント（確認用・任意）
+ */
+
+const SITUATIONS = [
+  {id:'greet',   name:'Small talk',         hint:'Say hi, catch up, say bye'},
+  {id:'react',   name:'Reactions',          hint:'Show how you feel'},
+  {id:'clarify', name:'Making sure',        hint:'Ask again, spell it, check'},
+  {id:'ask',     name:'Asking & saying no', hint:'Favors, invitations, no thanks'},
+  {id:'eat',     name:'Eating out',         hint:'Cafés and restaurants'},
+  {id:'shop',    name:'Shopping',           hint:'Sizes, prices, paying'},
+  {id:'move',    name:'Getting around',     hint:'Directions, buses, trains, taxis'},
+  {id:'travel',  name:'Travel',             hint:'Airports and hotels'},
+  {id:'trouble', name:'Trouble',            hint:'When something goes wrong'},
+  {id:'work',    name:'At work',            hint:'Meetings, calls, favors'}
+];
+
+const PHRASES = {
+
+greet: [
+ {id:'greet-1', en:"How's it going?", key:"How's it going",
+  cue:"You run into a friend on the street. Say hi and ask how they are.",
+  means:"A casual way to say “How are you?”",
+  note:"Short answers are fine: “Good!” “Not bad.” Then ask back: “How about you?”",
+  post:["Friend","Pretty good. How about you?"],
+  ja:"調子どう？",
+  jaNote:"How are you? よりくだけた言い方。答えは Good! / Not bad. / Pretty good. で十分。How about you? と聞き返すと会話が続きます。"},
+ {id:'greet-2', en:"Long time no see!", key:"Long time no see",
+  cue:"You meet an old friend. You haven't seen each other for years.",
+  means:"It's been a long time since we last met.",
+  note:"Casual. With a boss or a client, try “It's been a while.” or “It's good to see you again.”",
+  post:["Friend","I know! It's been ages."],
+  ja:"久しぶり！",
+  jaNote:"友人同士のくだけた表現。目上の人には It's been a while. や It's good to see you again. がていねいです。"},
+ {id:'greet-3', en:"What have you been up to?", key:"been up to",
+  cue:"You haven't talked to a friend for months. Ask about their life lately.",
+  means:"What have you been doing recently?",
+  note:"“be up to” means “be doing”. Easy answers: “Not much.” “I've been busy with work.”",
+  post:["Friend","Not much. Just busy with work."],
+  ja:"最近どうしてた？",
+  jaNote:"be up to は「〜をしている」。答えは Not much.（特に何も）や I've been busy with work.（仕事で忙しくて）でOK。"},
+ {id:'greet-4', en:"What do you do?", key:"What do you do",
+  cue:"You meet someone new at a party. Ask about their job.",
+  means:"What's your job?",
+  note:"It's about work, not about right now. Answers: “I'm a nurse.” “I work in sales.”",
+  post:["New friend","I'm an engineer. How about you?"],
+  ja:"お仕事は何をされているんですか？",
+  jaNote:"「今何をしているか」ではなく職業をたずねる定番の言い方。答えは I'm a nurse. / I work in sales. / I work at a bank. など。"},
+ {id:'greet-5', en:"Any plans for the weekend?", key:"plans for the weekend",
+  cue:"It's Friday afternoon. Chat with a coworker about Saturday and Sunday.",
+  means:"Are you doing anything this weekend?",
+  note:"Short for “Do you have any plans for the weekend?” No plans? Say “Not really.”",
+  post:["Coworker","Not really. I'll probably just relax at home."],
+  ja:"週末は何か予定ある？",
+  jaNote:"Do you have any plans ~? の Do you have を省いた会話的な形。予定がなければ Not really. と答えれば大丈夫。"},
+ {id:'greet-6', en:"How was your weekend?", key:"How was",
+  cue:"It's Monday morning. Ask a coworker about their Saturday and Sunday.",
+  means:"Did you have a good weekend?",
+  note:"“How was …?” works for anything in the past: “How was your trip?” “How was the movie?”",
+  post:["Coworker","It was great. I went hiking."],
+  ja:"週末はどうだった？",
+  jaNote:"How was ~? は旅行・映画・テストなど何にでも使える型。How was your trip? / How was the movie?"},
+ {id:'greet-7', en:"I'd better get going.", key:"get going",
+  cue:"You're chatting, but you need to leave now.",
+  means:"I should leave now.",
+  note:"“I'd better” = “I had better”. “I should get going.” means the same. It's a polite way to end a chat.",
+  post:["Friend","Okay, see you later!"],
+  ja:"そろそろ行かなきゃ。",
+  jaNote:"I'd better は I had better の短縮。I should get going. も同じ意味。急に立ち去るより、ひと言あると自然です。"},
+ {id:'greet-8', en:"It was nice talking to you.", key:"nice talking to you",
+  cue:"You had a good chat with someone new. Now you're saying goodbye.",
+  means:"I enjoyed our talk.",
+  note:"A friendly way to end any chat. People often answer “You too!”",
+  post:["New friend","You too! Take care."],
+  ja:"お話しできてよかったです。",
+  jaNote:"初対面でも知り合いでも使える締めのひと言。相手からは You too! と返ってくることが多いです。"}
+],
+
+react: [
+ {id:'react-1', en:"That sounds great!", key:"sounds great",
+  pre:["Friend","Let's get dinner on Friday."],
+  cue:"Your friend has a fun idea. Say yes with energy.",
+  means:"I like that idea!",
+  note:"Change the last word: “That sounds fun.” “That sounds hard.” “That sounds delicious.”",
+  ja:"それはいいね！",
+  jaNote:"sound は「〜そうだね」。That sounds fun.（楽しそう）や That sounds tough.（大変そう）のように形容詞を入れ替えて使えます。"},
+ {id:'react-2', en:"No way!", key:"No way",
+  pre:["Friend","I won two tickets to the concert!"],
+  cue:"Your friend tells you big news. You can't believe it.",
+  means:"Really? I can't believe it!",
+  note:"It can also mean “Absolutely not!” Your face and voice show which one.",
+  ja:"うそでしょ！",
+  jaNote:"Really? より驚きが強い反応。「絶対いやだ」という意味でも使うので、表情や口調で区別します。"},
+ {id:'react-3', en:"I know, right?", key:"I know, right",
+  pre:["Friend","This place is so good!"],
+  cue:"Your friend says something you totally agree with.",
+  means:"Yes! I think so too!",
+  note:"Very casual. Use it with friends, not in a meeting.",
+  ja:"だよね！",
+  jaNote:"「知ってる」ではなく「でしょ？わかる！」という同意のあいづち。友人同士のくだけた会話向きです。"},
+ {id:'react-4', en:"That makes sense.", key:"makes sense",
+  pre:["Coworker","We moved the meeting because the client is busy that day."],
+  cue:"Someone tells you the reason. Now you understand.",
+  means:"I understand. The reason is clear.",
+  note:"Good at work and with friends. It says more than “I see.”",
+  ja:"なるほど、納得です。",
+  jaNote:"仕事でも使いやすい「なるほど」。I see. よりも「理由がよくわかった」という気持ちが伝わります。"},
+ {id:'react-5', en:"I'm sorry to hear that.", key:"sorry to hear",
+  pre:["Coworker","I caught a cold over the weekend."],
+  cue:"Someone tells you some bad news. Show you care.",
+  means:"That's bad news. I feel bad for you.",
+  note:"This “sorry” is not an apology. For small bad news, “That's too bad.” works too.",
+  ja:"それは大変でしたね。",
+  jaNote:"謝罪ではなく同情の I'm sorry。ちょっとした残念な話なら That's too bad.（それは残念）でもOK。"},
+ {id:'react-6', en:"Good for you!", key:"Good for you",
+  pre:["Friend","I finally passed my driving test!"],
+  cue:"Your friend tells you good news. Be happy for them.",
+  means:"I'm happy for you!",
+  note:"Lighter than “Congratulations!” Use it for everyday wins.",
+  ja:"よかったね！",
+  jaNote:"相手の成功や幸運を喜ぶ日常的なひと言。Congratulations! ほど大げさではありません。"},
+ {id:'react-7', en:"No worries.", key:"No worries",
+  pre:["Coworker","Sorry, I'm a few minutes late."],
+  cue:"Someone says sorry for something small. Tell them it's okay.",
+  means:"It's okay. Don't worry about it.",
+  note:"Use it after “Sorry” or after “Thanks”. It means the same as “No problem.”",
+  ja:"気にしないで。",
+  jaNote:"Sorry にも Thanks にも使える万能な返し。No problem. とほぼ同じ意味です。"},
+ {id:'react-8', en:"Fair enough.", key:"Fair enough",
+  pre:["Friend","I can't come tonight. I have to work early tomorrow."],
+  cue:"Your friend can't come and has a good reason. Accept it.",
+  means:"Okay, that's a good reason.",
+  note:"You may not be happy about it, but you accept it.",
+  ja:"それならしかたないね。",
+  jaNote:"大賛成ではないけれど「その理由ならわかる」というニュアンス。軽く受け入れるときに便利です。"}
+],
+
+clarify: [
+ {id:'clarify-1', en:"Sorry, could you say that again?", key:"say that again",
+  cue:"It's noisy. You didn't hear what the clerk said.",
+  means:"Please repeat that.",
+  note:"Just “Sorry?” with a rising voice works too. It's softer than “What?”",
+  post:["Clerk","Sure. Do you need a bag?"],
+  ja:"すみません、もう一度言ってもらえますか？",
+  jaNote:"Pardon? より自然で使いやすい聞き返し方。語尾を上げて Sorry? と言うだけでも通じます。"},
+ {id:'clarify-2', en:"Could you speak a little more slowly?", key:"more slowly",
+  cue:"The other person is talking too fast for you.",
+  means:"Please talk slower.",
+  note:"“a little” makes it softer. Most people are happy to slow down.",
+  post:["New friend","Oh, sorry! Of course."],
+  ja:"もう少しゆっくり話してもらえますか？",
+  jaNote:"a little を入れるとやわらかい印象に。遠慮せず頼んでOK。たいていの人は快くゆっくり話してくれます。"},
+ {id:'clarify-3', en:"What does that mean?", key:"What does that mean",
+  pre:["Friend","Man, I'm beat."],
+  cue:"Your friend uses a word you don't know.",
+  means:"Please explain that word.",
+  note:"Name the word: “What does ‘beat’ mean?” It's a great way to learn new words.",
+  post:["Friend","It means I'm really tired."],
+  ja:"それってどういう意味？",
+  jaNote:"特定の単語なら What does “beat” mean? のように単語を入れます。会話の中で、その場で覚えられる便利なひと言。"},
+ {id:'clarify-4', en:"Do you mean this Friday or next Friday?", key:"Do you mean",
+  pre:["Friend","Let's meet on Friday."],
+  cue:"Your friend says “Friday”, but which one? Check.",
+  means:"Which Friday are you talking about?",
+  note:"“Do you mean A or B?” stops mistakes before they happen.",
+  post:["Friend","This Friday."],
+  ja:"今週の金曜日？それとも来週の金曜日？",
+  jaNote:"Do you mean A or B? と選択肢を出して確認すると、誤解を防げます。"},
+ {id:'clarify-5', en:"Just to make sure, the meeting is at three, right?", key:"Just to make sure",
+  cue:"You think the meeting is at 3:00. Check with your coworker.",
+  means:"I want to check: it's at three, isn't it?",
+  note:"Put “…, right?” at the end to check anything: “You're coming, right?”",
+  post:["Coworker","Yes, three o'clock in Room B."],
+  ja:"念のため確認ですが、会議は3時ですよね？",
+  jaNote:"Just to make sure,（念のため）を頭につけると確認の意図が伝わります。文末の , right? で「〜ですよね？」に。"},
+ {id:'clarify-6', en:"How do you spell that?", key:"spell",
+  pre:["New contact","My name is Kathryn."],
+  cue:"You need to write down a name, but you're not sure of the letters.",
+  means:"Tell me the letters, please.",
+  note:"Names, emails and street names are easy to get wrong. Always check.",
+  post:["New contact","K-A-T-H-R-Y-N."],
+  ja:"どういうつづりですか？",
+  jaNote:"名前・地名・メールアドレスは聞き間違えやすいので、遠慮なく確認を。Could you spell that for me? はよりていねいです。"},
+ {id:'clarify-7', en:"Sorry, I didn't catch your name.", key:"catch your name",
+  cue:"Someone just told you their name, but you missed it.",
+  means:"I didn't hear your name.",
+  note:"“catch” here means “hear and understand”. It says the mistake is yours, so it's polite.",
+  post:["New friend","It's Daniel."],
+  ja:"すみません、お名前を聞き取れませんでした。",
+  jaNote:"catch は「聞き取る」。自分が聞き逃したという言い方なので、相手に失礼になりません。"},
+ {id:'clarify-8', en:"What's this called in English?", key:"called",
+  cue:"You're holding a kitchen tool. You don't know its English name.",
+  means:"What's the English word for this?",
+  note:"For an idea, ask “How do you say … in English?” Ask often. It's how your English grows.",
+  post:["Friend","It's a whisk."],
+  ja:"これ、英語で何て言うの？",
+  jaNote:"物の名前を聞く定番の言い方。考えや日本語の言葉なら How do you say ... in English? と聞きます。わからない言葉はその場で聞くのがいちばんの近道です。"}
+],
+
+ask: [
+ {id:'ask-1', en:"Could you do me a favor?", key:"do me a favor",
+  cue:"You need help from a coworker. Ask politely before you say what it is.",
+  means:"Can I ask you for some help?",
+  note:"Say this first, then the real request. The usual answer is “Sure, what is it?”",
+  post:["Coworker","Sure, what is it?"],
+  ja:"ちょっとお願いしてもいい？",
+  jaNote:"いきなり用件を言うより、このひと言を前置きするとていねい。返事は Sure, what is it?（いいよ、何？）が定番です。"},
+ {id:'ask-2', en:"Do you mind if I open the window?", key:"Do you mind if",
+  cue:"The room is hot. You want to open the window. Ask the person next to you.",
+  means:"Is it okay with you if I open the window?",
+  note:"Careful: “Yes” means “I do mind” (so, no!). “Not at all” and “Go ahead” mean it's okay.",
+  post:["Stranger","Not at all. Go ahead."],
+  ja:"窓を開けてもいいですか？",
+  jaNote:"mind は「気にする・嫌がる」。OKの返事は Not at all. や Go ahead. です。Yes と言われたら「嫌です」の意味なので注意。"},
+ {id:'ask-3', en:"Do you want to grab lunch?", key:"grab lunch",
+  cue:"It's noon. Ask a coworker to eat with you.",
+  means:"Do you want to have lunch together?",
+  note:"“grab” = get quickly: “grab a coffee”, “grab a drink”. More polite: “Would you like to …?”",
+  post:["Coworker","Sure! Where do you want to go?"],
+  ja:"お昼、一緒に行かない？",
+  jaNote:"grab は「さっと〜する」。grab a coffee / grab a drink とも言えます。ていねいに誘うなら Would you like to ~?"},
+ {id:'ask-4', en:"I'd love to, but I can't.", key:"I'd love to",
+  pre:["Friend","Do you want to come to my party on Saturday?"],
+  cue:"Your friend invites you to a party, but you're busy. Say no nicely.",
+  means:"I want to, but I'm not able to.",
+  note:"Show you want to go first, then say no. Add a reason: “I have plans that day.”",
+  ja:"行きたいんだけど、行けないんだ。",
+  jaNote:"まず「行きたい」という気持ちを伝えてから断るのが英語の礼儀。理由を添えるとなおよし：I have plans tonight."},
+ {id:'ask-5', en:"Maybe next time.", key:"next time",
+  pre:["Friend","That's too bad. You can't come at all?"],
+  cue:"You said no to a plan. Leave the door open for later.",
+  means:"Let's try again another day.",
+  note:"Also: “Can I take a rain check?” means “Can we do it another time?”",
+  ja:"また今度ね。",
+  jaNote:"断りのあとに添えると角が立ちません。Can I take a rain check?（また今度誘ってくれる？）という言い方もあります。"},
+ {id:'ask-6', en:"Can I get back to you on that?", key:"get back to you",
+  pre:["Coworker","Can you join the project next month?"],
+  cue:"You can't answer right now. You need time to think.",
+  means:"Can I answer you later?",
+  note:"“get back to someone” means “reply to them later”. You'll hear it a lot at work.",
+  post:["Coworker","Sure. Just let me know by Friday."],
+  ja:"少し考えてからお返事してもいいですか？",
+  jaNote:"get back to ~ は「あとで〜に連絡する」。即答を避けて返事を保留したいときに便利です。"},
+ {id:'ask-7', en:"Let me know if you need any help.", key:"Let me know",
+  cue:"Your coworker looks very busy. Offer to help.",
+  means:"Tell me if you want help.",
+  note:"“Let me know” = tell me. “Let me know when you're ready.” “Let me know what you think.”",
+  post:["Coworker","Thanks, that's really nice of you."],
+  ja:"手伝えることがあったら言ってね。",
+  jaNote:"Let me know は「知らせてね」。Let me know when you're ready.（準備できたら教えて）など応用範囲が広い表現です。"},
+ {id:'ask-8', en:"Thanks, but I'm good.", key:"I'm good",
+  pre:["Friend","Do you want some more pizza?"],
+  cue:"Your friend offers more food, but you're full.",
+  means:"No, thank you. I have enough.",
+  note:"“I'm good” here means “I'm fine without it”. It sounds softer than “No, thank you.”",
+  ja:"ありがとう、でも大丈夫。",
+  jaNote:"I'm good は「もう足りてる・いらない」。おかわりや手伝いの申し出を断るときに。No, thank you. よりやわらかく聞こえます。"}
+],
+
+eat: [
+ {id:'eat-1', en:"Can I get a medium latte, please?", key:"Can I get",
+  pre:["Barista","Hi, what can I get for you?"],
+  cue:"You're at the café counter. Order a medium latte.",
+  means:"I'd like a medium latte.",
+  note:"“Can I get …?” is the natural way to order. “I want …” can sound too direct.",
+  post:["Barista","Sure. For here or to go?"],
+  ja:"ラテのMサイズをください。",
+  jaNote:"I want ~ より Can I get ~? が自然でていねい。ほしい物を入れ替えれば、どの店でも使える注文の基本形です。"},
+ {id:'eat-2', en:"To go, please.", key:"To go",
+  pre:["Barista","For here or to go?"],
+  cue:"You want to take your coffee with you.",
+  means:"I'll take it out with me.",
+  note:"Staying in the café? Say “For here, please.” In the UK you'll hear “to take away”.",
+  ja:"持ち帰りでお願いします。",
+  jaNote:"店内で食べるなら For here, please. イギリスでは持ち帰りを take away と言います。"},
+ {id:'eat-3', en:"Table for two, please.", key:"Table for two",
+  pre:["Host","Hi! How many?"],
+  cue:"You walk into a restaurant with a friend.",
+  means:"There are two of us. We need a table.",
+  note:"Booked ahead? Say “I have a reservation.” A short answer works too: “Two, please.”",
+  post:["Host","Right this way."],
+  ja:"2名です。",
+  jaNote:"How many? と聞かれたら Two, please. だけでもOK。予約しているなら I have a reservation. と伝えます。"},
+ {id:'eat-4', en:"What do you recommend?", key:"recommend",
+  cue:"You can't choose from the menu. Ask the server.",
+  means:"What do you think is best here?",
+  note:"You can also ask “What's popular here?” or “What's good here?”",
+  post:["Server","The fish tacos are really popular."],
+  ja:"おすすめは何ですか？",
+  jaNote:"店員に聞くと料理の説明もしてもらえます。What's popular here?（ここで人気なのは？）も便利。"},
+ {id:'eat-5', en:"I'll have the same.", key:"the same",
+  pre:["Friend","I'll have the cheeseburger."],
+  cue:"Your friend orders. You want the same food.",
+  means:"I want the same thing, please.",
+  note:"“I'll have …” is a common way to order: “I'll have the pasta.”",
+  ja:"私も同じものを。",
+  jaNote:"I'll have ~ は注文の定番。I'll have the pasta. のように料理名を入れて使います。"},
+ {id:'eat-6', en:"Could I get this without onions?", key:"without onions",
+  cue:"You want this burger, but you don't like onions.",
+  means:"Please don't put onions in it.",
+  note:"For allergies, be clear: “I'm allergic to nuts.”",
+  post:["Server","Of course, no problem."],
+  ja:"これ、玉ねぎ抜きにできますか？",
+  jaNote:"without ~ で「〜抜き」。アレルギーがある場合は I'm allergic to nuts. のようにはっきり伝えましょう。"},
+ {id:'eat-7', en:"Could we get the check, please?", key:"the check",
+  cue:"You've finished eating. You want to pay.",
+  means:"Please bring us the bill.",
+  note:"US: “check”. UK: “bill”. In the US you usually pay at the table and leave a 15–20% tip.",
+  post:["Server","Sure, I'll be right back."],
+  ja:"お会計をお願いします。",
+  jaNote:"アメリカではテーブルで会計するのが一般的で、伝票を check（イギリスでは bill）と言います。チップは15〜20%が目安。"},
+ {id:'eat-8', en:"Can I get a box for this?", key:"a box",
+  cue:"There's food left on your plate. You want to take it home.",
+  means:"I want to take the rest home.",
+  note:"Very normal in the US, where plates are big.",
+  post:["Server","Sure, I'll bring one right over."],
+  ja:"持ち帰り用の容器をもらえますか？",
+  jaNote:"アメリカでは料理の量が多く、残りを持ち帰るのはごく普通のこと。遠慮なく頼みましょう。"}
+],
+
+shop: [
+ {id:'shop-1', en:"I'm just looking, thanks.", key:"just looking",
+  pre:["Clerk","Hi, can I help you find anything?"],
+  cue:"A clerk offers help, but you only want to look around.",
+  means:"I don't need help right now.",
+  note:"Friendlier than saying nothing. Clerks hear it all day.",
+  post:["Clerk","Sure. Let me know if you need anything."],
+  ja:"見ているだけです。ありがとう。",
+  jaNote:"海外の店ではよく声をかけられます。黙って首を振るより、このひと言で返すのが自然です。"},
+ {id:'shop-2', en:"I'm looking for a gift for my mom.", key:"looking for",
+  cue:"You want to buy a present for your mother. Tell the clerk.",
+  means:"I want to find a present for my mother.",
+  note:"Give a budget to get better help: “Around 50 dollars.”",
+  post:["Clerk","How about this scarf? It's very popular."],
+  ja:"母へのプレゼントを探しています。",
+  jaNote:"I'm looking for ~ は何かを探すときの万能表現。予算も Around 50 dollars. と伝えると選んでもらいやすいです。"},
+ {id:'shop-3', en:"Do you have this in a smaller size?", key:"smaller size",
+  cue:"These shoes are too big. Ask for a smaller pair.",
+  means:"Is there a smaller one?",
+  note:"Change the end: “in a larger size”, “in black”, “in blue”.",
+  post:["Clerk","Let me check in the back."],
+  ja:"これの小さいサイズはありますか？",
+  jaNote:"in のあとを入れ替えて、in a larger size（大きいサイズ）や in black（黒）のように色やサイズを聞けます。"},
+ {id:'shop-4', en:"Can I try this on?", key:"try this on",
+  cue:"You like a jacket. You want to wear it before you buy it.",
+  means:"Can I put this on to see if it fits?",
+  note:"“try on” = put on clothes to check the size and look. You do it in the “fitting room”.",
+  post:["Clerk","Sure. The fitting rooms are over there."],
+  ja:"試着してもいいですか？",
+  jaNote:"try on は「試着する」。試着室は fitting room。Where's the fitting room? もセットで覚えると便利です。"},
+ {id:'shop-5', en:"Is this on sale?", key:"on sale",
+  cue:"You see a red tag. Ask if the price is lower now.",
+  means:"Is it cheaper than usual right now?",
+  note:"Careful: “for sale” only means you can buy it.",
+  post:["Clerk","Yes, it's 30% off."],
+  ja:"これはセール品ですか？",
+  jaNote:"on sale は「セール中」。for sale は「売り物（販売中）」という意味なので混同に注意。"},
+ {id:'shop-6', en:"I'll take it.", key:"take it",
+  pre:["Clerk","How did everything fit?"],
+  cue:"You've decided. You want to buy it.",
+  means:"I'll buy it.",
+  note:"Two or more? “I'll take them.” “I'll take two.”",
+  ja:"これにします。",
+  jaNote:"「持っていく」ではなく「これを買います」の意味。複数なら I'll take them. や I'll take two."},
+ {id:'shop-7', en:"Can I pay by card?", key:"pay by card",
+  cue:"You want to pay with your credit card. Check first.",
+  means:"Do you take credit cards?",
+  note:"With money: “in cash”. Contactless: “Can I tap my card?”",
+  post:["Clerk","Sure. Just tap it here."],
+  ja:"カードで払えますか？",
+  jaNote:"現金なら in cash。タッチ決済が使えるか聞くなら Can I tap my card? と言います。"},
+ {id:'shop-8', en:"I'd like to return this.", key:"return this",
+  cue:"You bought something, but you don't want it. Take it back to the store.",
+  means:"I want to give this back and get my money back.",
+  note:"Want a different one? “I'd like to exchange this.” Bring the receipt.",
+  post:["Clerk","Sure. Do you have the receipt?"],
+  ja:"これを返品したいのですが。",
+  jaNote:"レシート（receipt）を一緒に見せると話が早いです。交換なら I'd like to exchange this."}
+],
+
+move: [
+ {id:'move-1', en:"Excuse me, how do I get to the station?", key:"get to",
+  cue:"You can't find the train station. Ask someone on the street.",
+  means:"Which way is the station?",
+  note:"“How do I get to …?” asks for the way, not just the place.",
+  post:["Passerby","Go straight and turn left at the second light."],
+  ja:"すみません、駅へはどう行けばいいですか？",
+  jaNote:"Where is ~? より How do I get to ~? のほうが、行き方まで教えてもらいやすい聞き方です。"},
+ {id:'move-2', en:"Is it within walking distance?", key:"walking distance",
+  cue:"You don't know if you can walk there or need a bus.",
+  means:"Can I walk there?",
+  note:"Ask the time too: “How long does it take on foot?”",
+  post:["Passerby","Yeah, it's about ten minutes on foot."],
+  ja:"歩いて行ける距離ですか？",
+  jaNote:"How long does it take on foot?（歩いて何分くらい？）もセットで覚えると便利です。"},
+ {id:'move-3', en:"I think I'm lost.", key:"lost",
+  cue:"You don't know where you are. Ask for help.",
+  means:"I don't know where I am.",
+  note:"Then: “Could you show me on the map?”",
+  post:["Passerby","Where are you trying to go?"],
+  ja:"道に迷ったみたいです。",
+  jaNote:"I think をつけると自然でやわらかい言い方に。続けて Could you show me on the map?（地図で教えてもらえますか？）"},
+ {id:'move-4', en:"Does this bus go downtown?", key:"go downtown",
+  cue:"A bus stops. Check where it goes before you get on.",
+  means:"Will this bus take me to the city center?",
+  note:"“downtown” = the city center. It works for trains too: “Does this train go to …?”",
+  post:["Driver","Yes, it does. Hop on."],
+  ja:"このバスは中心街に行きますか？",
+  jaNote:"downtown は「街の中心部」。bus を train に変えれば電車でも使えます。乗る前の確認が迷子防止のコツ。"},
+ {id:'move-5', en:"Where should I change trains?", key:"change trains",
+  cue:"You need to switch to another train line. Ask where.",
+  means:"At which station do I get on the other train?",
+  note:"“trains” is plural here. “transfer” means the same.",
+  post:["Station staff","Change at Central Station for the Blue Line."],
+  ja:"どこで乗り換えればいいですか？",
+  jaNote:"change trains（trains は複数形）で「乗り換える」。transfer も同じ意味でよく使います。"},
+ {id:'move-6', en:"Could you let me know when we get there?", key:"when we get there",
+  cue:"You're on a bus. You don't know where to get off.",
+  means:"Please tell me when we arrive.",
+  note:"Also: “Could you tell me when to get off?”",
+  post:["Driver","Sure, I'll let you know."],
+  ja:"着いたら教えてもらえますか？",
+  jaNote:"運転手さんや隣の人に頼めます。Could you tell me when to get off?（どこで降りればいいか教えて）も同じ場面で使えます。"},
+ {id:'move-7', en:"Could you take me to this address?", key:"take me to",
+  cue:"You get in a taxi. You show the driver an address on your phone.",
+  means:"Please drive me here.",
+  note:"In a hurry? Add “I'm in a bit of a hurry.”",
+  post:["Driver","Sure. Hop in."],
+  ja:"この住所までお願いします。",
+  jaNote:"住所をスマホで見せながら言えば確実です。急いでいるときは I'm in a bit of a hurry. と添えて。"},
+ {id:'move-8', en:"Is this seat taken?", key:"taken",
+  cue:"You see an empty seat next to someone. Ask before you sit.",
+  means:"Is someone using this seat?",
+  note:"Careful: here “No” means “You can sit.”",
+  post:["Stranger","No, go ahead."],
+  ja:"この席、空いていますか？",
+  jaNote:"taken は「使われている」。空いていれば No, go ahead. と返ってきます。No が「どうぞ」の意味になる点に注意。"}
+],
+
+travel: [
+ {id:'travel-1', en:"I'm here on vacation.", key:"on vacation",
+  pre:["Officer","What's the purpose of your visit?"],
+  cue:"At the airport, an officer asks why you came.",
+  means:"I came to travel and have fun.",
+  note:"For work: “I'm here on business.” One word works too: “Sightseeing.”",
+  post:["Officer","How long are you staying?"],
+  ja:"観光で来ました。",
+  jaNote:"Sightseeing. のひと言でも通じます。仕事なら I'm here on business."},
+ {id:'travel-2', en:"Could I get a window seat?", key:"window seat",
+  cue:"You're checking in for a flight. You want to look outside.",
+  means:"I want the seat next to the window.",
+  note:"The other kind is an “aisle seat”. Say “aisle” like “I'll”: the s is silent.",
+  post:["Agent","Let me check. Yes, 23A is available."],
+  ja:"窓側の席にしてもらえますか？",
+  jaNote:"通路側は aisle seat。aisle の s は発音せず「アイル」と読みます。"},
+ {id:'travel-3', en:"I have a reservation under Tanaka.", key:"under",
+  pre:["Front desk","Hi, are you checking in?"],
+  cue:"You arrive at your hotel. Your booking is in the name Tanaka.",
+  means:"I booked a room. The name is Tanaka.",
+  note:"“under + name” means “in that name”. It works at restaurants too.",
+  post:["Front desk","Let me see… Yes, for two nights?"],
+  ja:"田中で予約しています。",
+  jaNote:"under + 名前で「〜の名前で」。ホテルのチェックインでは最初にこのひと言を。"},
+ {id:'travel-4', en:"Is breakfast included?", key:"included",
+  cue:"You want to know if the room price comes with breakfast.",
+  means:"Is breakfast part of the price?",
+  note:"Ask about prices the same way: “Is tax included?”",
+  post:["Front desk","Yes. It's served from seven to ten in the lobby."],
+  ja:"朝食は付いていますか？",
+  jaNote:"included は「含まれている」。Is tax included?（税込みですか？）のように料金の確認にも使えます。"},
+ {id:'travel-5', en:"What time is checkout?", key:"checkout",
+  cue:"You want to know when you have to leave your hotel room.",
+  means:"When do I have to leave the room?",
+  note:"Need more time? Ask “Can I get a late checkout?”",
+  post:["Front desk","Checkout is at 11 a.m."],
+  ja:"チェックアウトは何時ですか？",
+  jaNote:"遅らせたいときは Can I get a late checkout? と聞いてみましょう。"},
+ {id:'travel-6', en:"Can I leave my bags here?", key:"leave my bags",
+  cue:"You've checked out, but your flight is late. You don't want to carry your bags.",
+  means:"Can you keep my bags for a while?",
+  note:"Add a time: “… until three?”",
+  post:["Front desk","Of course. Here's your claim ticket."],
+  ja:"荷物を預かってもらえますか？",
+  jaNote:"多くのホテルで無料で預かってくれます。時間を伝えるなら until three（3時まで）を足して。"},
+ {id:'travel-7', en:"The Wi-Fi isn't working in my room.", key:"isn't working",
+  cue:"You can't get online in your hotel room. Call the front desk.",
+  means:"The internet in my room doesn't work.",
+  note:"Change the first part: “The AC isn't working.” “The shower isn't working.”",
+  post:["Front desk","I'm sorry. I'll send someone up right away."],
+  ja:"部屋のWi-Fiがつながりません。",
+  jaNote:"~ isn't working で「〜が動かない」。The AC（エアコン）、The shower、The TV など入れ替えて使えます。"},
+ {id:'travel-8', en:"Could you take a picture of us?", key:"take a picture",
+  cue:"You and your friend want a photo together. Ask someone nearby.",
+  means:"Please take our photo.",
+  note:"Hand over your phone as you ask. When someone asks you, just say “Sure!”",
+  post:["Tourist","Sure! Say cheese!"],
+  ja:"写真を撮ってもらえますか？",
+  jaNote:"スマホを渡しながら言えばOK。撮ってもらったら Thank you so much! 頼まれたときは Sure! で応じましょう。"}
+],
+
+trouble: [
+ {id:'trouble-1', en:"Sorry, I'm running a little late.", key:"running a little late",
+  cue:"You're meeting a friend, but you'll be ten minutes late. Send a message.",
+  means:"I'm going to be late.",
+  note:"In a text, keep it short: “Running 10 mins late, sorry!”",
+  post:["Friend","No worries. Take your time."],
+  ja:"ごめん、少し遅れそう。",
+  jaNote:"進行形で「遅れつつある」状態を表します。メッセージなら Running 10 mins late, sorry! と短くしてもOK。"},
+ {id:'trouble-2', en:"I'm not feeling well.", key:"not feeling well",
+  cue:"You feel sick at work. Tell your coworker.",
+  means:"I feel sick.",
+  note:"Be specific: “I have a headache.” “I have a fever.”",
+  post:["Coworker","Oh no. You should go home and rest."],
+  ja:"体調がよくないんです。",
+  jaNote:"症状は I have a headache.（頭痛がする）、I have a fever.（熱がある）、I feel sick.（気分が悪い）のように伝えます。"},
+ {id:'trouble-3', en:"I think I left my phone on the train.", key:"left my phone",
+  cue:"Your phone is gone. You remember using it on the train.",
+  means:"I forgot my phone on the train.",
+  note:"Use “leave” with a place: “I left it on the train.” “I left it at home.”",
+  post:["Station staff","What does it look like?"],
+  ja:"電車にスマホを忘れたみたいです。",
+  jaNote:"置き忘れた場所を言うときは、forget ではなく leave を使うのが自然です。"},
+ {id:'trouble-4', en:"I've lost my wallet.", key:"lost my wallet",
+  cue:"You can't find your wallet anywhere. Tell the police.",
+  means:"My wallet is missing.",
+  note:"“I've lost” = it's still missing now. At a police station: “I'd like to report a lost wallet.”",
+  post:["Police officer","When did you last have it?"],
+  ja:"財布をなくしてしまいました。",
+  jaNote:"現在完了で「なくして、今も見つかっていない」状態を表します。警察では I'd like to report a lost wallet. と言います。"},
+ {id:'trouble-5', en:"I think there's a mistake on the bill.", key:"mistake on the bill",
+  cue:"The bill shows a dish you didn't order. Tell the server politely.",
+  means:"Something on the bill is wrong.",
+  note:"“I think” keeps it polite. Then be clear: “I didn't order this.”",
+  post:["Server","Oh, I'm so sorry. Let me fix that."],
+  ja:"請求額に間違いがあるようなのですが。",
+  jaNote:"I think をつけると相手を責めずに伝えられます。I didn't order this.（これは頼んでいません）と具体的に添えると伝わりやすいです。"},
+ {id:'trouble-6', en:"Is there a pharmacy near here?", key:"pharmacy",
+  cue:"You need medicine. Ask someone where to buy it.",
+  means:"Is there a shop for medicine close by?",
+  note:"In the US, a “drugstore” sells medicine too. Inside, say “I need something for a cold.”",
+  post:["Passerby","There's one around the corner."],
+  ja:"この近くに薬局はありますか？",
+  jaNote:"アメリカでは drugstore もよく使われます。薬を買うときは I need something for a cold.（風邪薬がほしいです）"},
+ {id:'trouble-7', en:"My bag didn't come out.", key:"didn't come out",
+  cue:"At the airport, everyone got their bags. Yours never came.",
+  means:"My suitcase didn't arrive.",
+  note:"Go to the baggage desk and show your claim tag (the sticker from check-in).",
+  post:["Airline staff","I'm sorry. Can I see your claim tag?"],
+  ja:"預けた荷物が出てきませんでした。",
+  jaNote:"手荷物受取所（baggage claim）の係員に伝えます。荷物の引換証（claim tag）を見せると手続きが早いです。"},
+ {id:'trouble-8', en:"Please call an ambulance.", key:"call an ambulance",
+  cue:"Someone is badly hurt. You need emergency help now.",
+  means:"We need emergency medical help.",
+  note:"Emergency numbers: 911 (US and Canada), 999 (UK), 112 (EU).",
+  post:["Passerby","Okay. I'm calling 911 now."],
+  ja:"救急車を呼んでください。",
+  jaNote:"緊急番号はアメリカ・カナダが911、イギリスが999、EUでは112。旅行の前に確認しておきましょう。"}
+],
+
+work: [
+ {id:'work-1', en:"Do you have a minute?", key:"a minute",
+  cue:"You need to talk to your boss. Check if they have time.",
+  means:"Can I talk to you for a short time?",
+  note:"More casual: “Got a minute?” If they look busy: “Is now a good time?”",
+  post:["Boss","Sure. What's up?"],
+  ja:"少しお時間いいですか？",
+  jaNote:"Got a minute? はよりくだけた言い方。相手が忙しそうなら Is now a good time?（今大丈夫ですか？）"},
+ {id:'work-2', en:"Could you send me the file?", key:"send me the file",
+  cue:"You need a document from your coworker.",
+  means:"Please email me the document.",
+  note:"“Could you …?” is the polite way to ask at work: “Could you check this?”",
+  post:["Coworker","Sure, I'll send it right now."],
+  ja:"ファイルを送ってもらえますか？",
+  jaNote:"Could you ~? は仕事で最もよく使うていねいな依頼の型。Could you check this? や Could you join the call? のように使います。"},
+ {id:'work-3', en:"I'll get back to you by Friday.", key:"by Friday",
+  pre:["Coworker","When can you send me the numbers?"],
+  cue:"You need a few days. Promise an answer before the weekend.",
+  means:"I'll answer you on Friday at the latest.",
+  note:"“by” = no later than. “until” = the whole time up to then. Don't mix them up.",
+  post:["Coworker","Great, thanks."],
+  ja:"金曜日までにお返事します。",
+  jaNote:"by は「〜までに（期限）」、until は「〜までずっと（継続）」。仕事ではこの区別が大事です。"},
+ {id:'work-4', en:"Can you hear me okay?", key:"hear me",
+  cue:"Your video call just started. Check your sound.",
+  means:"Is my sound okay?",
+  note:"Sharing your screen? Ask “Can you see my screen?”",
+  post:["Coworker","Yes, loud and clear."],
+  ja:"声は聞こえていますか？",
+  jaNote:"画面共有のときは Can you see my screen?（画面は見えていますか？）もセットで使います。"},
+ {id:'work-5', en:"Sorry, you're on mute.", key:"on mute",
+  cue:"On a video call, your coworker is talking, but there's no sound.",
+  means:"Your microphone is off.",
+  note:"If yours was off: “Sorry, I was on mute.”",
+  post:["Coworker","Oops, sorry about that!"],
+  ja:"すみません、ミュートになっていますよ。",
+  jaNote:"オンライン会議の定番フレーズ。自分がミュートのまま話していたら Sorry, I was on mute."},
+ {id:'work-6', en:"Can I just add something?", key:"add something",
+  cue:"In a meeting, you want to make one more point.",
+  means:"May I say one more thing?",
+  note:"“just” makes it softer. To cut in: “Sorry to interrupt, but …”",
+  post:["Boss","Of course. Go ahead."],
+  ja:"ひとつ補足してもいいですか？",
+  jaNote:"just で控えめな印象に。話に割って入るときは Sorry to interrupt, but ... を前につけます。"},
+ {id:'work-7', en:"I'm working from home today.", key:"working from home",
+  pre:["Coworker","Are you coming to the office today?"],
+  cue:"You're at home with your laptop. A coworker messages you.",
+  means:"I'm doing my job at home today.",
+  note:"Short form: WFH. At work? “I'm in the office today.”",
+  ja:"今日は在宅勤務です。",
+  jaNote:"work from home は略して WFH とも書きます。出社する日は I'm in the office today."},
+ {id:'work-8', en:"Thanks, I appreciate it.", key:"appreciate it",
+  pre:["Coworker","I can cover your shift tomorrow."],
+  cue:"A coworker helps you a lot. Say thanks with feeling.",
+  means:"Thank you. Your help means a lot.",
+  note:"Stronger than just “Thanks.” Very common in work emails too.",
+  ja:"ありがとう、助かります。",
+  jaNote:"Thanks のあとに I appreciate it を足すと、感謝の気持ちがしっかり伝わります。仕事のメールでも定番です。"}
+]
+
+};
+</script>
+<script>
+/* ===== 写真のクレジット（写真は img/<id>.jpg と img/s/<id>.jpg に置く） ===== */
+/*
+ * スキマフレーズ帳 — 写真のクレジット
+ * 写真ファイルは img/<id>.jpg（960×640）と img/s/<id>.jpg（360×240）に置きます。
+ * ここに載っているフレーズだけ写真を表示します。例:
+ *   "eat-1": {by:"撮影者名", link:"https://unsplash.com/photos/...", alt:"A barista hands a coffee to a customer"},
+ */
+const PHOTOS = {
+};
+</script>
+<script>
+/* ===== アプリの処理 ===== */
+/*
+ * スキマフレーズ帳 — photo cards, English only.
+ * A new phrase first appears as a look-and-listen card (photo + phrase + simple English meaning).
+ * Reviews show the photo and an English scene; the phrase waits under the red sheet.
+ * Data: phrases.js (SITUATIONS, PHRASES) and photos.js (PHOTOS: credits; files in img/ and img/s/).
+ * Progress is saved in this browser (localStorage).
+ */
+(function(){
+'use strict';
+
+/* ---------- data ---------- */
+const SITS = SITUATIONS;
+const PH = (typeof PHOTOS !== 'undefined' && PHOTOS) ? PHOTOS : {};
+const P = [];
+SITS.forEach(s => (PHRASES[s.id] || []).forEach(x => P.push(Object.assign({ s: s.id }, x))));
+const BY_ID = {}; P.forEach(p => { BY_ID[p.id] = p; });
+const SIT = {}; SITS.forEach(s => { SIT[s.id] = s; });
+const phrasesOf = id => P.filter(p => p.s === id);
+
+/* new cards come round-robin across situations, so a mixed round starts with the most useful line of each */
+const ORDER = [];
+(function(){
+  const groups = SITS.map(s => phrasesOf(s.id));
+  const max = Math.max.apply(null, groups.map(g => g.length));
+  for(let i = 0; i < max; i++) groups.forEach(g => { if(g[i]) ORDER.push(g[i]); });
+})();
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const ESC = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+const unit = (n, one, many) => n === 1 ? one : many;
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ICON_SPEAK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- photos ---------- */
+const imgSrc = (id, small) => 'img/' + (small ? 's/' : '') + id + '.jpg';
+/* cls: ph (card) | cover (situation tile) | thumb (list) | r-thumb (round summary).
+   A phrase with no photo listed in photos.js simply shows no picture. */
+function pic(p, cls, opt){
+  opt = opt || {};
+  const ph = PH[p.id];
+  if(!ph) return '';
+  return '<span class="' + cls + '">' +
+    '<img src="' + imgSrc(p.id, opt.small) + '"' + (opt.small ? ' data-full="' + imgSrc(p.id) + '"' : '') +
+    ' alt="' + (opt.decor ? '' : esc(ph.alt || '')) + '"' + (opt.lazy ? ' loading="lazy"' : '') + ' decoding="async">' +
+    (opt.credit ? creditLink(ph, 'credit') : '') + '</span>';
+}
+function creditLink(ph, cls){
+  return '<a class="' + cls + '" href="' + esc(ph.link) + '" target="_blank" rel="noopener">Photo: ' + esc(ph.by) + '</a>';
+}
+/* a missing small copy falls back to the full photo; a missing photo leaves the striped placeholder */
+document.addEventListener('error', e => {
+  const t = e.target;
+  if(!t || t.tagName !== 'IMG') return;
+  const full = t.getAttribute('data-full');
+  if(full){ t.removeAttribute('data-full'); t.src = full; return; }
+  if(t.parentElement) t.parentElement.classList.add('noimg');
+  t.remove();
+}, true);
+function preload(id){
+  if(!PH[id]) return;
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = imgSrc(id);
+}
+
+/* ---------- dates & storage ---------- */
+const INTERVAL = [0, 1, 3, 7, 14, 30];   /* days until the next review, by box */
+const MASTER = 3;                        /* box 3 and up counts as learned */
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => dstr(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dstr(d); };
+const dueAfter = days => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + days); return d.getTime(); };
+
+const KEY = 'sukima-phrase:v1';
+const SKEY = 'sukima-phrase:settings';
+function readJSON(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function writeJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+/* ---------- progress ---------- */
+function blank(){ return { v:1, p:{}, streak:{last:'', n:0}, day:{d:'', n:0} }; }
+const num = (x, d) => (typeof x === 'number' && isFinite(x)) ? x : (d || 0);
+const dateStr = x => (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) ? x : '';
+function clean(x){
+  const o = blank();
+  if(!x || typeof x !== 'object') return o;
+  if(x.p && typeof x.p === 'object'){
+    Object.keys(x.p).forEach(id => {
+      const r = x.p[id];
+      if(!BY_ID[id] || !r || typeof r !== 'object') return;
+      const b = Math.round(num(r.b, -1));
+      if(b < 0) return;
+      o.p[id] = { b: Math.min(INTERVAL.length - 1, b), d: num(r.d), t: num(r.t) };
+    });
+  }
+  const s = x.streak || {};
+  o.streak = { last: dateStr(s.last), n: Math.max(0, Math.round(num(s.n))) };
+  const d = x.day || {};
+  o.day = { d: dateStr(d.d), n: Math.max(0, Math.round(num(d.n))) };
+  return o;
+}
+
+let S = clean(readJSON(KEY));
+const settings = Object.assign({size:5, rate:1, auto:false, hide:false}, readJSON(SKEY) || {});
+if([3, 5, 10].indexOf(settings.size) < 0) settings.size = 5;
+if([1, 0.75].indexOf(settings.rate) < 0) settings.rate = 1;
+const saveSettings = () => writeJSON(SKEY, settings);
+const persist = () => writeJSON(KEY, S);
+
+function rec(id){ return S.p[id] || null; }
+function status(id){ const r = rec(id); return !r ? 'new' : (r.b >= MASTER ? 'done' : 'learn'); }
+const ST_LABEL = {new:'New', learn:'Learning', done:'Learned'};
+function masteredIn(list){ return list.filter(p => status(p.id) === 'done').length; }
+function streakNow(){ const l = S.streak.last; return (l === today() || l === yesterday()) ? S.streak.n : 0; }
+
+function touchDay(){
+  const t = today();
+  S.day = S.day.d === t ? { d:t, n:S.day.n + 1 } : { d:t, n:1 };
+  if(S.streak.last !== t) S.streak = { last:t, n: S.streak.last === yesterday() ? S.streak.n + 1 : 1 };
+}
+/* first look at a new phrase: it now counts as learning and is due for its first check */
+function seen(id){
+  if(!rec(id)){ const now = Date.now(); S.p[id] = { b:0, d:now, t:now }; }
+  touchDay();
+  persist();
+}
+/* Got it: one box up, next review later. Again: two boxes down, due right away. */
+function grade(id, ok){
+  const now = Date.now(), r = rec(id);
+  let b = r ? r.b : 0;
+  b = ok ? Math.min(b + 1, INTERVAL.length - 1) : Math.max(0, b - 2);
+  S.p[id] = { b: b, d: ok ? dueAfter(INTERVAL[b]) : now, t: now };
+  touchDay();
+  persist();
+}
+function setMark(id, on){
+  if(on) S.p[id] = { b: MASTER, d: dueAfter(INTERVAL[MASTER]), t: Date.now() };
+  else delete S.p[id];
+  persist();
+}
+
+/* ---------- read aloud (Web Speech API) ---------- */
+const TTS = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+let voice = null;
+function pickVoice(){
+  try {
+    const vs = window.speechSynthesis.getVoices() || [];
+    const us = vs.filter(v => /^en[-_]US/i.test(v.lang));
+    const prefer = ['Samantha', 'Google US English', 'Aaron', 'Nicky', 'Microsoft Aria', 'Microsoft Jenny', 'Alex'];
+    voice = prefer.map(n => us.find(v => v.name.indexOf(n) >= 0)).find(Boolean) || us.find(v => v.localService) || us[0] || vs.find(v => /^en/i.test(v.lang)) || null;
+  } catch(e){ voice = null; }
+}
+if(TTS){
+  pickVoice();
+  try { window.speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){}
+}
+let speakingBtn = null;
+function speak(text, btn){
+  if(!TTS) return;
+  try {
+    const synth = window.speechSynthesis;
+    const u = new SpeechSynthesisUtterance(String(text).replace(/[“”]/g, '"'));
+    u.lang = 'en-US';
+    u.rate = settings.rate;
+    if(voice) u.voice = voice;
+    if(speakingBtn) speakingBtn.classList.remove('is-speaking');
+    speakingBtn = btn || null;
+    if(btn) btn.classList.add('is-speaking');
+    u.onend = u.onerror = () => { if(btn) btn.classList.remove('is-speaking'); };
+    if(synth.speaking || synth.pending){ synth.cancel(); setTimeout(() => synth.speak(u), 60); }
+    else synth.speak(u);
+  } catch(e){ if(btn) btn.classList.remove('is-speaking'); }
+}
+
+/* ---------- a round of cards ---------- */
+let scope = null;      /* null = all situations, otherwise one situation id */
+let session = null;
+const KIND = {new:'New', due:'Review', extra:'Practice', check:'Your turn', again:'Again'};
+
+/* due reviews first (most overdue first), then new phrases, then the least-known ones to fill the round.
+   Every new phrase comes back once more at the end as a "Your turn" recall card. */
+function buildSession(){
+  const now = Date.now(), size = settings.size;
+  const pool = scope ? phrasesOf(scope) : ORDER;
+  const items = [], used = {};
+  let count = 0;
+  const add = (p, mode, kind) => { items.push({ id:p.id, mode:mode, kind:kind }); used[p.id] = 1; count++; };
+  pool.filter(p => { const r = rec(p.id); return r && r.d <= now; })
+      .sort((a, b) => rec(a.id).d - rec(b.id).d)
+      .forEach(p => { if(count < size) add(p, 'recall', 'due'); });
+  pool.filter(p => !rec(p.id)).forEach(p => { if(count < size) add(p, 'learn', 'new'); });
+  if(count < size){
+    const box = p => (rec(p.id) || {b:0}).b, last = p => (rec(p.id) || {t:0}).t;
+    pool.filter(p => !used[p.id])
+        .sort((a, b) => (box(a) - box(b)) || (last(a) - last(b)))
+        .forEach(p => { if(count < size) add(p, 'recall', 'extra'); });
+  }
+  items.filter(it => it.mode === 'learn').forEach(it => items.push({ id:it.id, mode:'recall', kind:'check' }));
+  session = { items: items, i: 0, res: {}, requeued: {}, revealed: false, busy: false };
+}
+const curItem = () => session.items[session.i];
+const cur = () => BY_ID[curItem().id];
+const isDone = () => !session || session.i >= session.items.length;
+const untouched = () => !session || isDone() || (session.i === 0 && !session.revealed);
+
+function markKey(p){
+  const i = p.key ? p.en.indexOf(p.key) : -1;
+  if(i < 0) return esc(p.en);
+  return esc(p.en.slice(0, i)) + '<mark class="key">' + esc(p.key) + '</mark>' + esc(p.en.slice(i + p.key.length));
+}
+function lineHTML(l){
+  return '<div class="line"><span class="who">' + esc(l[0]) + '</span><p class="l-en">' + esc(l[1]) + '</p></div>';
+}
+const meansHTML = p => '<p class="means"><span class="eq" aria-hidden="true">=</span><span>' + esc(p.means) + '</span></p>';
+const tipHTML = t => '<p class="tip"><b>Tip</b>' + esc(t) + '</p>';
+/* Japanese stays folded away: the learner opens it only to confirm the meaning */
+function jpHTML(p){
+  if(!p.ja) return '';
+  return '<details class="jp"><summary lang="ja">日本語で確認</summary><div class="jp-body" lang="ja">' +
+    '<p class="jp-mean">' + esc(p.ja) + '</p>' + (p.jaNote ? '<p class="jp-note">' + esc(p.jaNote) + '</p>' : '') +
+    '</div></details>';
+}
+function youHTML(p, open){
+  return '<div class="line you"><span class="who me">You</span>' +
+    '<div class="zone' + (open ? ' open learn' : '') + '" id="zone">' +
+      '<p class="answer" id="answer"' + (open ? '' : ' aria-hidden="true"') + '>' + markKey(p) + '</p>' +
+      '<button class="speak" type="button" data-say="' + esc(p.en) + '" aria-label="Listen">' + ICON_SPEAK + '</button>' +
+      (open ? '' : '<button class="sheet" id="sheet" type="button" aria-label="Check the answer (lift the red sheet)"><span class="film"></span><span class="gloss"></span><span class="label">Tap to check' + ICON_DOWN + '</span></button>') +
+    '</div></div>';
+}
+function cardHTML(){
+  const it = curItem(), p = BY_ID[it.id], learn = it.mode === 'learn';
+  const after = meansHTML(p) + (p.post ? lineHTML(p.post) : '') + (p.note ? tipHTML(p.note) : '') + jpHTML(p);
+  return '<span class="hole" aria-hidden="true"></span>' +
+    '<div class="card-top"><span class="sit">' + esc(SIT[p.s].name) + '</span><span class="kind k-' + it.kind + '">' + KIND[it.kind] + '</span>' +
+      '<span class="count">' + (session.i + 1) + ' / ' + session.items.length + '</span></div>' +
+    pic(p, 'ph', { credit:true }) +
+    '<p class="cue"><span class="tag">Scene</span><span>' + esc(p.cue) + '</span></p>' +
+    (p.pre ? lineHTML(p.pre) : '') +
+    youHTML(p, learn) +
+    (learn ? '<div class="after">' + after + '</div>'
+           : '<p class="hint" id="hint" hidden></p><div class="after" id="after" hidden>' + after + '</div>');
+}
+function doneHTML(){
+  const firstSeen = {}, ids = [];
+  session.items.forEach(it => { if(!firstSeen[it.id]){ firstSeen[it.id] = 1; ids.push(it.id); } });
+  const graded = ids.filter(id => id in session.res);
+  const okN = graded.filter(id => session.res[id]).length;
+  const rows = ids.map(id => {
+    const p = BY_ID[id], has = id in session.res, ok = !!session.res[id];
+    const cls = !has ? 'r-new' : ok ? 'r-ok' : 'r-again';
+    const mk = !has ? '' : '<span class="mk" role="img" aria-label="' + (ok ? 'Got it' : 'Again') + '">' + (ok ? '◯' : '△') + '</span>';
+    return '<li class="' + cls + '">' + pic(p, 'r-thumb', { small:true, decor:true }) + (mk || '<span class="mk"></span>') +
+      '<span class="r-txt"><span class="r-en">' + esc(p.en) + '</span><span class="r-means">' + esc(p.means) + '</span></span></li>';
+  }).join('');
+  const st = streakNow();
+  const note = (st ? 'Day ' + st + ' in a row. ' : '') +
+    (okN < graded.length ? 'The △ phrases come back soon. The ◯ ones come back in a few days.'
+                         : 'These phrases come back in a few days, to check you still know them.');
+  return '<span class="hole" aria-hidden="true"></span>' +
+    '<div class="card-top"><span class="sit">' + (scope ? esc(SIT[scope].name) : 'Today\'s cards') + '</span><span class="count">Done</span></div>' +
+    '<h2 class="done-h">Nice work!</h2>' +
+    (graded.length ? '<p class="done-sub">You got <b>' + okN + '</b> of ' + graded.length + ' right on the first try.</p>' : '') +
+    '<ul class="results">' + rows + '</ul>' +
+    '<p class="streak-note">' + note + '</p>' +
+    '<div class="done-actions"><button class="btn btn-primary" type="button" data-act="next">Next ' + settings.size + ' cards</button>' +
+    '<button class="btn btn-ghost" type="button" data-act="tosits">Pick a situation</button></div>';
+}
+function renderScope(){
+  $('#scope').innerHTML = scope
+    ? '<strong>' + esc(SIT[scope].name) + '</strong><span>only</span><button class="link" type="button" data-act="clearscope">Back to all</button>'
+    : '<strong>Today\'s cards</strong><span>from all ' + SITS.length + ' situations</span>';
+}
+function renderActions(){
+  const actions = $('#actions'), coach = $('#coach');
+  if(isDone()){ actions.hidden = true; coach.hidden = true; return; }
+  actions.hidden = false; coach.hidden = false;
+  const look = PH[curItem().id] ? 'Look at the picture' : 'Read the scene';
+  if(curItem().mode === 'learn'){
+    actions.innerHTML = '<button class="btn btn-ghost" type="button" data-act="listen">' + ICON_SPEAK + 'Listen</button><button class="btn btn-primary" type="button" data-act="seen">Next</button>';
+    coach.textContent = look + ', listen, and say it out loud twice.';
+  } else if(session.revealed){
+    actions.innerHTML = '<button class="btn btn-again" type="button" data-act="again">Again</button><button class="btn btn-ok" type="button" data-act="ok">Got it!</button>';
+    coach.textContent = 'Close enough counts as “Got it!”';
+  } else {
+    actions.innerHTML = '<button class="btn btn-ghost" type="button" data-act="hint">Hint</button><button class="btn btn-primary" type="button" data-act="reveal">Check</button>';
+    coach.textContent = look + ' and say it out loud. Then check.';
+  }
+}
+function renderDeck(anim){
+  const card = $('#card');
+  const done = isDone();
+  const remaining = done ? 0 : session.items.length - session.i - 1;
+  $('#e1').hidden = remaining < 1;
+  $('#e2').hidden = remaining < 2;
+  card.classList.remove('leaving', 'enter');
+  card.innerHTML = done ? doneHTML() : cardHTML();
+  renderActions();
+  renderScope();
+  if(anim && !REDUCED){ void card.offsetWidth; card.classList.add('enter'); }
+  if(!done && session.items[session.i + 1]) preload(session.items[session.i + 1].id);
+}
+function reveal(viaKey){
+  if(isDone() || curItem().mode !== 'recall' || session.revealed) return;
+  session.revealed = true;
+  $('#zone').classList.add('open');
+  $('#answer').removeAttribute('aria-hidden');
+  $('#after').hidden = false;
+  renderActions();
+  if(settings.auto) speak(cur().en, $('#zone .speak'));
+  if(viaKey){ const ok = $('#actions [data-act="ok"]'); if(ok) ok.focus(); }
+}
+/* first word shown, the rest as blanks: "Can I get a latte?" -> "Can _ ___ _ _____?" */
+function hintOf(en){
+  return en.split(' ').map((w, i) => i === 0 ? w : w.replace(/[A-Za-z0-9'’-]/g, '_')).join(' ');
+}
+function showHint(btn){
+  if(isDone() || curItem().mode !== 'recall' || session.revealed) return;
+  const h = $('#hint');
+  h.textContent = 'Hint: ' + hintOf(cur().en);
+  h.hidden = false;
+  if(btn) btn.disabled = true;
+}
+function stamp(ok){
+  const el = document.createElement('span');
+  el.className = 'stamp ' + (ok ? 's-ok' : 's-again');
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = ok
+    ? '<svg viewBox="0 0 120 120"><path d="M66 15C91 17 107 36 106 61c-1 26-22 45-48 44-25-1-44-21-43-46 1-26 23-45 50-44 5 0 9 1 13 3"/></svg>'
+    : '<svg viewBox="0 0 120 120"><path d="M60 20L103 96H17Z"/></svg>';
+  $('#card').appendChild(el);
+}
+function advance(mark){
+  session.busy = true;
+  const next = () => { session.busy = false; session.i++; session.revealed = false; renderDeck(true); };
+  if(REDUCED){ next(); return; }
+  const leave = () => { $('#card').classList.add('leaving'); setTimeout(next, 170); };
+  if(mark === undefined){ leave(); return; }
+  stamp(mark);
+  setTimeout(leave, 430);
+}
+function doSeen(){
+  if(isDone() || session.busy || curItem().mode !== 'learn') return;
+  const id = curItem().id;
+  seen(id);
+  renderStats();
+  refreshStatus(id);
+  advance();
+}
+function doGrade(ok){
+  if(isDone() || session.busy || curItem().mode !== 'recall' || !session.revealed) return;
+  const id = curItem().id;
+  grade(id, ok);
+  if(!(id in session.res)) session.res[id] = ok;
+  /* a missed card comes back once more at the end of this round */
+  if(!ok && !session.requeued[id]){ session.requeued[id] = 1; session.items.push({ id:id, mode:'recall', kind:'again' }); }
+  renderStats();
+  refreshStatus(id);
+  advance(ok);
+}
+
+/* ---------- stats, situations, lists ---------- */
+function renderStats(){
+  const st = streakNow(), td = S.day.d === today() ? S.day.n : 0;
+  $('#stM').textContent = masteredIn(P);
+  $('#stS').textContent = st;
+  $('#stSu').textContent = unit(st, 'day', 'days');
+  $('#stT').textContent = td;
+  $('#stTu').textContent = unit(td, 'card', 'cards');
+}
+function initSits(){
+  $('#sits').innerHTML = SITS.map(s => {
+    const ps = phrasesOf(s.id), cover = BY_ID[s.cover] || ps[0];
+    return '<button class="tile" type="button" data-sit="' + s.id + '">' +
+      (cover ? pic(cover, 'cover', { small:true, lazy:true, decor:true }) : '') +
+      '<span class="t-body"><span class="t-name">' + esc(s.name) + '</span><span class="t-hint">' + esc(s.hint) + '</span>' +
+      '<span class="dots" aria-hidden="true"></span></span></button>';
+  }).join('');
+  updateSits();
+}
+function updateSits(){
+  document.querySelectorAll('#sits .tile').forEach(t => {
+    const s = SIT[t.dataset.sit], ps = phrasesOf(s.id), m = masteredIn(ps);
+    t.querySelector('.dots').innerHTML = ps.map(p => '<span class="dot ' + status(p.id) + '"></span>').join('') +
+      '<span class="t-count">' + m + '/' + ps.length + '</span>';
+    t.setAttribute('aria-label', s.name + ', ' + m + ' of ' + ps.length + ' learned');
+  });
+}
+function dlgLine(l, me){
+  return '<span class="d-who' + (me ? ' me' : '') + '">' + esc(l[0]) + '</span><span class="d-en' + (me ? ' me' : '') + '">' +
+    (me ? '<span class="strip">' + esc(l[1]) + '</span>' : esc(l[1])) + '</span>';
+}
+function itemHTML(p, withSit){
+  const st = status(p.id), ph = PH[p.id];
+  return '<article class="item" data-id="' + p.id + '">' +
+    '<div class="row1">' + pic(p, 'thumb', { small:true, lazy:true }) +
+      '<div class="txt">' +
+        (withSit ? '<span class="i-sit">' + esc(SIT[p.s].name) + '</span>' : '') +
+        '<p class="i-en"><span class="strip">' + esc(p.en) + '</span></p>' +
+        '<p class="i-means">' + esc(p.means) + '</p>' +
+      '</div>' +
+      '<div class="side"><span class="status ' + st + '">' + ST_LABEL[st] + '</span>' +
+        '<button class="speak" type="button" data-say="' + esc(p.en) + '" aria-label="Listen">' + ICON_SPEAK + '</button></div>' +
+    '</div>' +
+    '<details class="more"><summary>Scene, talk and tip</summary><div class="body">' +
+      '<p class="i-cue"><span class="tag">Scene</span><span>' + esc(p.cue) + '</span></p>' +
+      '<div class="dlg">' + (p.pre ? dlgLine(p.pre) : '') + dlgLine(['You', p.en], true) + (p.post ? dlgLine(p.post) : '') + '</div>' +
+      (p.note ? '<p class="i-tip"><b>Tip</b>' + esc(p.note) + '</p>' : '') +
+      jpHTML(p) +
+      '<div class="more-foot"><label class="mark"><input type="checkbox" data-mark="' + p.id + '"' + (st === 'done' ? ' checked' : '') + '> Mark as learned</label>' +
+        (ph ? creditLink(ph, 'i-credit') : '') + '</div>' +
+    '</div></details></article>';
+}
+function refreshStatus(id){
+  const st = status(id);
+  document.querySelectorAll('.item[data-id="' + id + '"]').forEach(el => {
+    const chip = el.querySelector('.status');
+    chip.className = 'status ' + st;
+    chip.textContent = ST_LABEL[st];
+    const box = el.querySelector('[data-mark]');
+    if(box) box.checked = st === 'done';
+  });
+  updateSits();
+  if(!$('#sitView').hidden) renderSitMeta();
+}
+
+let currentSit = null, homeScroll = 0;
+function renderSitMeta(){
+  const ps = phrasesOf(currentSit);
+  $('#sitMeta').textContent = ps.length + ' phrases · ' + masteredIn(ps) + ' learned';
+}
+function renderSit(){
+  const s = SIT[currentSit];
+  $('#sitTitle').textContent = s.name;
+  $('#sitHint').textContent = s.hint;
+  renderSitMeta();
+  const list = $('#sitList');
+  list.classList.toggle('hide', settings.hide);
+  list.innerHTML = phrasesOf(s.id).map(p => itemHTML(p, false)).join('');
+}
+function openSit(id){
+  currentSit = id;
+  homeScroll = window.scrollY;
+  $('#home').hidden = true;
+  $('#sitView').hidden = false;
+  renderSit();
+  window.scrollTo(0, 0);
+}
+function closeSit(){
+  $('#sitView').hidden = true;
+  $('#home').hidden = false;
+  window.scrollTo(0, homeScroll);
+}
+
+const norm = s => String(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'");
+const HAY = {};
+P.forEach(p => { HAY[p.id] = norm([p.en, p.means, p.cue, p.note || '', SIT[p.s].name, p.ja || '', p.jaNote || ''].join(' ')); });
+function renderSearch(){
+  const raw = $('#q').value.trim(), q = norm(raw);
+  const res = $('#results');
+  if(!q){
+    $('#sits').hidden = false; $('#legend').hidden = false; res.hidden = true; res.innerHTML = '';
+    $('#browseH').textContent = 'Situations';
+    $('#browseCount').textContent = SITS.length + ' situations · ' + P.length + ' phrases';
+    return;
+  }
+  const hits = P.filter(p => HAY[p.id].indexOf(q) >= 0);
+  $('#sits').hidden = true; $('#legend').hidden = true; res.hidden = false;
+  $('#browseH').textContent = 'Search results';
+  $('#browseCount').textContent = hits.length + ' ' + unit(hits.length, 'phrase', 'phrases');
+  res.classList.toggle('hide', settings.hide);
+  res.innerHTML = hits.length
+    ? hits.map(p => itemHTML(p, true)).join('')
+    : '<p class="empty">No phrases match “' + esc(raw) + '”. Try one English word, like “order” or “train”.</p>';
+}
+
+function renderToggles(){
+  document.querySelectorAll('#sizes [data-size]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.size === settings.size)));
+  document.querySelectorAll('#rates [data-rate]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.rate === settings.rate)));
+  $('#auto').checked = !!settings.auto;
+  $('#hideEn').checked = !!settings.hide;
+}
+function renderAll(){
+  renderStats(); updateSits(); renderDeck(false); renderSearch(); renderToggles();
+  if(!$('#sitView').hidden) renderSit();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const say = t.closest('[data-say]');
+  if(say){ speak(say.dataset.say, say); return; }
+  if(t.closest('#sheet')){ reveal(e.detail === 0); return; }
+  const strip = t.closest('.list.hide .strip');
+  if(strip){ strip.parentElement.classList.toggle('peek'); return; }
+  const tile = t.closest('[data-sit]');
+  if(tile){ openSit(tile.dataset.sit); return; }
+  const sz = t.closest('[data-size]');
+  if(sz){
+    settings.size = +sz.dataset.size; saveSettings(); renderToggles();
+    if(untouched()){ buildSession(); renderDeck(true); }
+    return;
+  }
+  const rt = t.closest('[data-rate]');
+  if(rt){ settings.rate = +rt.dataset.rate; saveSettings(); renderToggles(); speak('That sounds great!', null); return; }
+  const act = t.closest('[data-act]');
+  if(!act) return;
+  switch(act.dataset.act){
+    case 'listen': if(!isDone()) speak(cur().en, $('#zone .speak')); break;
+    case 'seen': doSeen(); break;
+    case 'reveal': reveal(e.detail === 0); break;
+    case 'hint': showHint(act); break;
+    case 'ok': doGrade(true); break;
+    case 'again': doGrade(false); break;
+    case 'next': buildSession(); renderDeck(true); break;
+    case 'tosits': $('#browse').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); break;
+    case 'clearscope': scope = null; buildSession(); renderDeck(true); break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.matches('[data-mark]')){ setMark(t.dataset.mark, t.checked); refreshStatus(t.dataset.mark); renderStats(); return; }
+  if(t.id === 'auto'){ settings.auto = t.checked; saveSettings(); return; }
+  if(t.id === 'hideEn'){
+    settings.hide = t.checked; saveSettings();
+    $('#sitList').classList.toggle('hide', settings.hide);
+    $('#results').classList.toggle('hide', settings.hide);
+    document.querySelectorAll('.peek').forEach(el => el.classList.remove('peek'));
+  }
+});
+$('#q').addEventListener('input', renderSearch);
+$('#back').addEventListener('click', closeSit);
+$('#sitGo').addEventListener('click', () => {
+  scope = currentSit;
+  buildSession();
+  $('#sitView').hidden = true;
+  $('#home').hidden = false;
+  renderDeck(true);
+  window.scrollTo(0, 0);
+});
+$('#reset').addEventListener('click', () => { $('#confirm').hidden = false; $('#reset').hidden = true; });
+$('#resetNo').addEventListener('click', () => { $('#confirm').hidden = true; $('#reset').hidden = false; });
+$('#resetYes').addEventListener('click', () => {
+  S = blank();
+  persist();
+  scope = null;
+  buildSession();
+  renderAll();
+  $('#confirm').hidden = true; $('#reset').hidden = false;
+});
+/* keyboard: Space/Enter = next or check, 1 = Again, 2 = Got it */
+document.addEventListener('keydown', e => {
+  if($('#home').hidden || e.metaKey || e.ctrlKey || e.altKey || isDone()) return;
+  const t = e.target;
+  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const go = (e.key === ' ' || e.key === 'Enter') && t === document.body;
+  if(curItem().mode === 'learn'){ if(go){ e.preventDefault(); doSeen(); } return; }
+  if(!session.revealed && go){ e.preventDefault(); reveal(true); }
+  else if(session.revealed && e.key === '1'){ doGrade(false); }
+  else if(session.revealed && e.key === '2'){ doGrade(true); }
+});
+
+/* ---------- start ---------- */
+$('#stTotal').textContent = P.length;
+$('#photoNote').hidden = !Object.keys(PH).length;
+if(!TTS){
+  document.documentElement.classList.add('no-tts');
+  $('#rowRate').hidden = true;
+  $('#rowAuto').hidden = true;
+  $('#ttsNote').hidden = false;
+}
+initSits();
+buildSession();
+renderAll();
+})();
+</script>
+</body>
+</html>
